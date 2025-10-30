@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Biology - Photosynthesis & Water Absorption</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(180deg, #e9fdf1, #d6f3ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            width: 90%;
+            max-width: 1100px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .left {
+            flex: 1;
+            background: linear-gradient(180deg, #d0f6d8, #c0ebff);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Quyosh */
+        .sun {
+            position: absolute;
+            top: 40px;
+            right: 120px;
+            width: 150px;
+            animation: sunPulse 3s infinite ease-in-out;
+            z-index: 3;
+        }
+
+        @keyframes sunPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        /* Quyosh nurlari */
+        .sun-rays {
+            position: absolute;
+            top: 100px;
+            right: 180px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 255, 0, 0.4), transparent 70%);
+            border-radius: 50%;
+            animation: rays 4s infinite alternate;
+            z-index: 2;
+        }
+
+        @keyframes rays {
+            0% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: scale(1.3);
+                opacity: 0.2;
+            }
+        }
+
+        /* O‘simlik rasmi */
+        .plant {
+            width: 250px;
+            margin-top: 220px;
+            margin-bottom: -170px;
+            z-index: 4;
+        }
+
+        /* Ildiz va suv animatsiyasi */
+        .roots {
+            position: relative;
+            width: 300px;
+            height: 180px;
+            margin-top: -20px;
+        }
+
+        .soil {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60px;
+            background: #ffa459;
+            border-top-left-radius: 60px;
+            border-top-right-radius: 60px;
+            z-index: 0;
+        }
+
+        .drop {
+            position: absolute;
+            bottom: 60px;
+            /* Soil tepasida */
+            width: 20px;
+            height: 28px;
+            background-image: url('./images/drop.webp');
+            background-size: cover;
+            background-repeat: no-repeat;
+            animation: moveWater 2s infinite;
+            z-index: 5;
+        }
+
+        @keyframes moveWater {
+            0% {
+                transform: translateY(100px);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(10px);
+                opacity: 0;
+            }
+        }
+
+        .oxygen {
+            position: absolute;
+            top: 240px;
+            font-weight: bold;
+            color: #00aaff;
+            font-size: 16px;
+            animation: oxygenMove 3s infinite ease-in-out;
+        }
+
+        .oxygen.left {
+            left: 35%;
+            animation-delay: 0s;
+        }
+
+        .oxygen.center {
+            left: 55%;
+            animation-delay: 0.8s;
+
+        }
+
+        .oxygen.right {
+            left: 40%;
+            animation-delay: 1.6s;
+            display: none;
+        }
+
+        @keyframes oxygenMove {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-120px);
+                opacity: 0;
+            }
+        }
+
+        /* O‘ng tomondagi description */
+        .right {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right h1 {
+            font-size: 28px;
+            color: #1b5e20;
+            margin-bottom: 16px;
+        }
+
+        .right p {
+            color: #333;
+            line-height: 1.5;
+            font-size: 16px;
+        }
+
+        .highlight {
+            color: #2e8b57;
+            font-weight: 600;
+        }
+
+        @media(max-width: 850px) {
+            .container {
+                flex-direction: column;
+                row-gap: 100px;
+            }
+
+            .sun {
+                right: auto;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .left {
+                margin-top: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="left">
+            <!-- ☀️ Quyosh va nurlari -->
+            <div class="sun-rays"></div>
+            <img src="images/sun.png" alt="Sun" class="sun">
+
+            <!-- 🌿 O‘simlik -->
+            <img src="images/plant.png" alt="Plant" class="plant">
+
+            <!-- 💧 Suv tomchilari -->
+            <div class="roots">
+                <div class="soil"></div>
+                <div class="drop" style="left: 40%; animation-delay: 0s;"></div>
+                <div class="drop" style="left: 55%; animation-delay: 0.5s;"></div>
+                <div class="drop" style="left: 48%; animation-delay: 1s;"></div>
+            </div>
+
+            <!-- 💨 O2 pufakchalari -->
+            <div class="oxygen left">O₂</div>
+            <div class="oxygen center">O₂</div>
+            <div class="oxygen right">O₂</div>
+        </div>
+
+        <div class="right">
+            <h1>Photosynthesis & Water Absorption</h1>
+            <p>
+                Plants <span class="highlight">absorb water</span> from the soil through their roots.
+                The water then travels upward to the leaves, where <span class="highlight">photosynthesis</span> takes
+                place —
+                the process of making food using <span class="highlight">sunlight</span>, <span
+                    class="highlight">CO₂</span>, and <span class="highlight">H₂O</span>.
+            </p>
+            <p style="margin-top:20px;">
+                As a result, plants produce <span class="highlight">oxygen</span> and glucose, which are essential for
+                all living organisms.
+            </p>
+            <p>Developed by <span class="highlight">Faxriyor</span> for <span class="highlight">Science Classtest</span>
+            </p>
+        </div>
+    </div>
+
+</body>
+
+</html>
